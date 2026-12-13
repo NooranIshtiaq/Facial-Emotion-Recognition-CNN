@@ -1,0 +1,97 @@
+{
+  "key": "efficientnet_b0",
+  "display": "EfficientNet-B0 (ImageNet)",
+  "smoke_test": false,
+  "params": 4346246,
+  "size_mb_fp32": 17.384984,
+  "epochs_run": 12,
+  "best_epoch": 6,
+  "train_time_total_s": 2624.8419897556305,
+  "train_time_per_epoch_s": 218.73683247963586,
+  "inference": {
+    "throughput_img_per_s": 1520.4184714373912,
+    "latency_ms_bs1": 12.88126309712728
+  },
+  "test_loss": 3.844908790588379,
+  "metrics": {
+    "classification": {
+      "acc": 0.4875,
+      "f1_macro": 0.4868263801154679,
+      "f1_weighted": 0.48682638011546786,
+      "kappa": 0.41428571428571426,
+      "krippendorff_alpha": 0.41437785579955233,
+      "auc_macro_ovr": 0.8221071428571429,
+      "auc_pr_macro": 0.4785750723678031,
+      "per_class_f1": [
+        0.375,
+        0.6185567010309279,
+        0.5274725274725275,
+        0.5517241379310345,
+        0.47619047619047616,
+        0.5052631578947369,
+        0.41818181818181815,
+        0.4222222222222222
+      ],
+      "per_class_auc": [
+        0.7970285714285713,
+        0.8988571428571428,
+        0.8433142857142857,
+        0.8341142857142857,
+        0.7953142857142856,
+        0.823657142857143,
+        0.7488571428571428,
+        0.8357142857142859
+      ],
+      "per_class_ap": [
+        0.3397183798728512,
+        0.6527441583146135,
+        0.5662896479398233,
+        0.5614159570882662,
+        0.4243451874575794,
+        0.4600675508636245,
+        0.3744351533247552,
+        0.4495845440809112
+      ]
+    },
+    "regression": {
+      "valence": {
+        "RMSE": 0.3724685609340668,
+        "CORR": 0.6105663182536109,
+        "SAGR": 0.77,
+        "CCC": 0.5770448039006014,
+        "n_valid": 400
+      },
+      "arousal": {
+        "RMSE": 0.3541158437728882,
+        "CORR": 0.4540541972845246,
+        "SAGR": 0.8175,
+        "CCC": 0.4302672770804503,
+        "n_valid": 400
+      }
+    }
+  },
+  "training_setup": {
+    "key": "efficientnet_b0",
+    "display": "EfficientNet-B0 (ImageNet)",
+    "arch": "efficientnet_b0",
+    "pretrained": true,
+    "epochs_head": 2,
+    "epochs_finetune": 10,
+    "lr_backbone": 0.0002,
+    "lr_head": 0.001,
+    "batch_size": 64,
+    "note": "baseline 2: light, compound-scaled network",
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "amp": true,
+    "samples_per_epoch": 40000,
+    "dropout": 0.3,
+    "class_weight_power": 0.5,
+    "loss": "weighted CE + 1.0*(1.0*MSE + 1.0*(1-CCC))",
+    "augmentation": "RandomResizedCrop(0.8-1), HFlip, Rotation15, ColorJitter, RandomErasing(0.25)",
+    "n_train": 3239,
+    "n_val": 360,
+    "n_test": 400,
+    "seed": 42
+  }
+}

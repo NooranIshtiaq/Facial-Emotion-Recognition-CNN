@@ -1,0 +1,4 @@
+,images,"valid V/A (|v|,|a|<=1)",invalid V/A (e.g. -2)
+train,3239,3239,0
+val,360,360,0
+test,400,400,0

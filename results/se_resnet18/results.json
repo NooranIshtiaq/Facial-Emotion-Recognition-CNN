@@ -1,0 +1,97 @@
+{
+  "key": "se_resnet18",
+  "display": "Custom SE-ResNet-18 (ResNet-18 init)",
+  "smoke_test": false,
+  "params": 11401538,
+  "size_mb_fp32": 45.606152,
+  "epochs_run": 12,
+  "best_epoch": 9,
+  "train_time_total_s": 2417.1078345775604,
+  "train_time_per_epoch_s": 201.42565288146338,
+  "inference": {
+    "throughput_img_per_s": 2334.4676597762777,
+    "latency_ms_bs1": 6.252551078796387
+  },
+  "test_loss": 4.60479621887207,
+  "metrics": {
+    "classification": {
+      "acc": 0.41,
+      "f1_macro": 0.4059834777690102,
+      "f1_weighted": 0.4059834777690102,
+      "kappa": 0.32571428571428573,
+      "krippendorff_alpha": 0.32554546104871596,
+      "auc_macro_ovr": 0.7904714285714285,
+      "auc_pr_macro": 0.43218260898809857,
+      "per_class_f1": [
+        0.1927710843373494,
+        0.6122448979591837,
+        0.4222222222222222,
+        0.44036697247706424,
+        0.41025641025641024,
+        0.40384615384615385,
+        0.3619047619047619,
+        0.40425531914893614
+      ],
+      "per_class_auc": [
+        0.7212571428571428,
+        0.8786285714285714,
+        0.7874285714285715,
+        0.8103428571428571,
+        0.7833142857142857,
+        0.7639428571428571,
+        0.7514285714285714,
+        0.8274285714285714
+      ],
+      "per_class_ap": [
+        0.23164772820287685,
+        0.6621957342195584,
+        0.4490335981854934,
+        0.46036883243365756,
+        0.47634134738847267,
+        0.4063964467227141,
+        0.3677444426316504,
+        0.4037327421203652
+      ]
+    },
+    "regression": {
+      "valence": {
+        "RMSE": 0.4031682014465332,
+        "CORR": 0.5588152090406714,
+        "SAGR": 0.755,
+        "CCC": 0.5463941294978887,
+        "n_valid": 400
+      },
+      "arousal": {
+        "RMSE": 0.3841986656188965,
+        "CORR": 0.3828942855852296,
+        "SAGR": 0.7775,
+        "CCC": 0.3689794381860143,
+        "n_valid": 400
+      }
+    }
+  },
+  "training_setup": {
+    "key": "se_resnet18",
+    "display": "Custom SE-ResNet-18 (ResNet-18 init)",
+    "arch": "se_resnet18",
+    "pretrained": true,
+    "epochs_head": 0,
+    "epochs_finetune": 12,
+    "lr_backbone": 0.0002,
+    "lr_head": 0.001,
+    "batch_size": 64,
+    "note": "extra credit: ResNet-18 + SE attention in every block",
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "amp": true,
+    "samples_per_epoch": 40000,
+    "dropout": 0.3,
+    "class_weight_power": 0.5,
+    "loss": "weighted CE + 1.0*(1.0*MSE + 1.0*(1-CCC))",
+    "augmentation": "RandomResizedCrop(0.8-1), HFlip, Rotation15, ColorJitter, RandomErasing(0.25)",
+    "n_train": 3239,
+    "n_val": 360,
+    "n_test": 400,
+    "seed": 42
+  }
+}

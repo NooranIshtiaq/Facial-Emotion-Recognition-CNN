@@ -1,0 +1,4 @@
+Model,Pretrained,Params (M),Size fp32 (MB),Batch,"Epochs (head+finetune, run)",LR backbone / head,Optimizer,AMP,Samples/epoch,Best epoch
+ResNet-50 (ImageNet),True,24.049482,96.197928,64,2+10 (12 run),0.0001 / 0.001,AdamW,True,40000,11
+EfficientNet-B0 (ImageNet),True,4.346246,17.384984,64,2+10 (12 run),0.0002 / 0.001,AdamW,True,40000,6
+Custom SE-ResNet-18 (ResNet-18 init),True,11.401538,45.606152,64,0+12 (12 run),0.0002 / 0.001,AdamW,True,40000,9
