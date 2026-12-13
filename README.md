@@ -45,9 +45,16 @@ Three CNNs are trained and compared on accuracy, continuous-domain metrics, mode
 - For arousal, SAGR is high (≈ 0.8) while CCC is low (≈ 0.4): the direction is usually right, the magnitude is not. **CCC** is the most suitable metric for in-the-wild use because it penalises both low correlation and bias/scale mismatch.
 - The test set has 400 images (accuracy standard error ≈ 2.5 pp) and results come from a single seed, so differences of ~1–3 pp between models are within noise.
 
-The full write-up (architecture rationale, transfer learning, training curves, metric discussion, extra credit) is in the report: `report/<FastID>_Nooran_A1-CS452.pdf`.
+The full write-up (architecture rationale, transfer learning, training curves, metric discussion, extra credit) is in the report.
 
 ---
+### Training curves
+
+| ResNet-50 | EfficientNet-B0 | SE-ResNet-18 |
+|---|---|---|
+| ![ResNet-50 curves](results/resnet50/curves.png) | ![EfficientNet-B0 curves](results/efficientnet_b0/curves.png) | ![SE-ResNet-18 curves](results/se_resnet18/curves.png) |
+
+
 
 ## Method
 
@@ -85,13 +92,12 @@ The full write-up (architecture rationale, transfer learning, training curves, m
 
 ## Repository structure
 
-> Adjust to your actual repo layout.
 
 ```
 .
 ├── DL_A1_Affect_CNN_Pipeline.ipynb   # full pipeline (run on Colab GPU)
 ├── report/
-│   └── <FastID>_Nooran_A1-CS452.pdf
+│   └── DL Assignment 1 – Facial Expression & Valence Arousal Report.pdf
 ├── results/
 │   ├── dataset_splits.csv, eda_distributions.png, eda_samples.png
 │   ├── table_*.csv               # comparison tables (incl. per-class F1)
