@@ -1,7 +1,6 @@
 # Facial Expression Recognition + Valence/Arousal Estimation with CNNs
 
 **Deep Learning (CS452) – Assignment 1 · NUCES FAST, Islamabad**
-Instructors: Mahnoor Tariq & Dr. Qurat Ul Ain
 
 A multi-task PyTorch pipeline that predicts, from a 224×224 face image:
 
@@ -54,6 +53,19 @@ The full write-up (architecture rationale, transfer learning, training curves, m
 |---|---|---|
 | ![ResNet-50 curves](results/resnet50/curves.png) | ![EfficientNet-B0 curves](results/efficientnet_b0/curves.png) | ![SE-ResNet-18 curves](results/se_resnet18/curves.png) |
 
+---
+### Qualitative results
+### Confusion matrix (EfficientNet-B0, best model)
+
+<img src="results/efficientnet_b0/confusion_matrix.png" width="450">
+
+### Correct and incorrect test predictions (EfficientNet-B0)
+
+![EfficientNet-B0 examples](results/efficientnet_b0/examples.png)
+
+### Valence / arousal: predicted vs true
+
+![EfficientNet-B0 V/A scatter](results/efficientnet_b0/va_scatter.png)
 
 
 ## Method
@@ -92,12 +104,13 @@ The full write-up (architecture rationale, transfer learning, training curves, m
 
 ## Repository structure
 
+> Adjust to your actual repo layout.
 
 ```
 .
 ├── DL_A1_Affect_CNN_Pipeline.ipynb   # full pipeline (run on Colab GPU)
 ├── report/
-│   └── DL Assignment 1 – Facial Expression & Valence Arousal Report.pdf
+│   └── <FastID>_Nooran_A1-CS452.pdf
 ├── results/
 │   ├── dataset_splits.csv, eda_distributions.png, eda_samples.png
 │   ├── table_*.csv               # comparison tables (incl. per-class F1)
@@ -116,6 +129,7 @@ The notebook is organised into modular, documented components: **`CFG` → label
 
 ## Dataset
 
+![Class distribution and valence/arousal](results/eda_distributions.png)
 AffectNet-style face dataset provided for the course: 3,999 annotated 224×224 RGB face crops, balanced over the 8 expressions. Per image: expression ID, valence, arousal, 68 facial landmarks, stored as `.npy` files. The dataset is **not** included in this repository (course-provided, access via FAST email).
 
 No official train/test folders were found, so the notebook splits the data (seed 42, stratified): **train 3,239 · validation 360 · test 400** (test = 10% of all images, validation = 10% of the rest). All samples have valid valence/arousal values.
