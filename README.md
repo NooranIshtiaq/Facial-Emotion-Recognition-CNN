@@ -49,9 +49,18 @@ The full write-up (architecture rationale, transfer learning, training curves, m
 ---
 ### Training curves
 
-| ResNet-50 | EfficientNet-B0 | SE-ResNet-18 |
-|---|---|---|
-| ![ResNet-50 curves](results/resnet50/curves.png) | ![EfficientNet-B0 curves](results/efficientnet_b0/curves.png) | ![SE-ResNet-18 curves](results/se_resnet18/curves.png) |
+**ResNet-50**
+
+![ResNet-50 curves](results/resnet50/curves.png)
+
+**EfficientNet-B0**
+
+![EfficientNet-B0 curves](results/efficientnet_b0/curves.png)
+
+**Custom SE-ResNet-18**
+
+![SE-ResNet-18 curves](results/se_resnet18/curves.png)
+
 
 ---
 ### Qualitative results
