@@ -51,7 +51,7 @@ The full write-up (architecture rationale, transfer learning, training curves, m
 
 **ResNet-50**
 
-![ResNet-50 curves](results/resnet50/curves.png)
+![ResNet-50 curves](results/resnet50/Resnet-50_curves.PNG)
 
 **EfficientNet-B0**
 
@@ -59,7 +59,7 @@ The full write-up (architecture rationale, transfer learning, training curves, m
 
 **Custom SE-ResNet-18**
 
-![SE-ResNet-18 curves](results/se_resnet18/curves.png)
+![SE-ResNet-18 curves](results/se_resnet18/custom_resnet_18_curves.PNG)
 
 
 ---
